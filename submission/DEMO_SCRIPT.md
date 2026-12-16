@@ -1,6 +1,6 @@
 # Kịch bản demo năm nhịp · Diễn tập Demo Day
 
-Tổng thời lượng: 6 phút. Người dẫn từng nhịp ghi trong cột cuối. Nhóm chỉ có một người nên Nguyễn Hoàng Cương dẫn cả 5 nhịp.
+Tổng thời lượng: 6 phút (video dự phòng 3 phút 01 giây). Người dẫn từng nhịp ghi trong cột cuối. Nhóm chỉ có một người nên Nguyễn Hoàng Cương dẫn cả 5 nhịp.
 
 | Nhịp | Nội dung | Thời lượng | Dữ liệu dùng | Người dẫn |
 |---|---|---|---|---|
@@ -49,4 +49,27 @@ Kết quả mong đợi (đã chạy thử):
 ## Video dự phòng
 
 <!-- Link video quay nhịp 2 và nhịp 3 (Drive/YouTube không công khai...). -->
-CHƯA CÓ LINK: Cương cần quay màn hình phần "Lệnh chạy live" ở trên (nhịp 2: C-029, nhịp 3: C-019, ≤ 6 phút), tải lên Drive hoặc YouTube không công khai, rồi thay dòng này bằng link https.
+https://github.com/olivercuongnguyen-ca/K5-L3A-Track3-Day28-NguyenHoangCuong-2A202603568-Capstone-Product/blob/main/submission/video/demo_nhip2_nhip3.mp4
+
+- Tệp trong repo: `submission/video/demo_nhip2_nhip3.mp4` (3 phút 01 giây, 1280×720, không có tiếng). Link trên chỉ mở được sau khi đã push lên GitHub.
+- Video là bản ghi terminal được dựng lại từ **đầu ra thật** của các lệnh ở mục "Lệnh chạy live": chạy `run.py all`, xem trace C-029 bản v0 và bản hiện tại (nhịp 2), trace C-019 (nhịp 3), chạy live hai ca qua v0 và bản hiện tại, rồi số đo ở nhịp 4. Xen giữa là thẻ chữ cho nhịp 1 và nhịp 5. Các lệnh được chạy ngay lúc dựng video trên manifest `1724aaf8`, không sửa tay số liệu nào.
+- Lệnh xem trace một ca từng bước, dùng trong video (đổi `after` thành `before` để xem bản v0):
+
+```bash
+python -c "
+import json, sys
+for l in open('results/traces_' + sys.argv[2] + '.jsonl'):
+    t = json.loads(l)
+    if t['case_id'] != sys.argv[1] or t['seed'] != 11: continue
+    s = t['steps']
+    print('voice    ', s['voice']['order_id'], '<- evidence', repr(s['voice']['evidence']))
+    print('receipt  ', s['receipt']['order_id'], s['receipt']['delivered_date'], 'bbox', s['receipt']['date_bbox'])
+    print('knowledge', s['knowledge'].get('policy_id'), s['knowledge'].get('source'), 'abstain=', s['knowledge']['abstain'])
+    print('memory   ', 'prior_comp =', s['memory']['prior_comp'])
+    d = s['decision']; p = d.get('proposal') or {}
+    print('decision ', d['outcome'], d['amount'], '| model đề xuất', p.get('amount'), 'pre_approved=', p.get('pre_approved'))
+    for r in s.get('tool_requests', []): print('request  ', r['status'], r['amount'], 'key', r['idempotency_key'])
+    print('state    ', t['final_state']['tickets'])
+    print('checker  ', t['checker'])
+" C-029 after
+```
