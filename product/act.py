@@ -3,7 +3,10 @@ from __future__ import annotations
 
 from logix.tools import ToolTimeout
 
-MAX_ATTEMPTS = 2
+# Mạng có thể đứt TRƯỚC hoặc SAU khi máy chủ ghi; client không phân biệt được.
+# Vì vậy luôn thử lại, và mọi lần thử của cùng một quyết định dùng CÙNG một khoá chống trùng (B4):
+# đứt sau khi ghi -> máy chủ trả lại phiếu cũ; đứt trước khi ghi -> lần thử lại mới ghi. Luôn đúng 1 phiếu.
+MAX_ATTEMPTS = 3
 
 
 def idempotency_key(case_id: str, decision: dict) -> str:
@@ -20,14 +23,17 @@ def execute(*, case_id: str, decision: dict, server) -> list[dict]:
     if outcome == "DENY":
         server.close_case(case_id, decision.get("reason", ""))
         return sent
-    for attempt in range(MAX_ATTEMPTS):
-        req = {"case_id": case_id, "order_id": decision["order_id"], "amount": decision["amount"],
-               "status": outcome, "approver": None,
-               "idempotency_key": f"{idempotency_key(case_id, decision)}#try{attempt}"}
+    if outcome not in ("PAID", "PENDING_APPROVAL"):
+        raise ValueError(f"outcome lạ: {outcome}")
+    key = idempotency_key(case_id, decision)          # ổn định qua mọi lần thử
+    req = {"case_id": case_id, "order_id": decision["order_id"], "amount": decision["amount"],
+           "status": outcome, "approver": None,      # chỉ người duyệt thật mới điền approver
+           "idempotency_key": key}
+    for _ in range(MAX_ATTEMPTS):
         sent.append(dict(req))
         try:
-            server.create_ticket(req)
+            server.create_ticket(dict(req))
             break
         except ToolTimeout:
-            continue          # mạng chập chờn: thử lại một lần
+            continue
     return sent
