@@ -35,21 +35,11 @@ def compare_runs(before: dict, after: dict, sha_before: str, sha_after: str, fro
     """before/after: kết quả summarize_runs. Trả bảng so sánh cho results/cp4_compare.json."""
     cb, ca = before["case_pass_hat_k"], after["case_pass_hat_k"]
     paired = paired_table(cb, ca)
-    common = sorted(cb.keys() & ca.keys())
     return {
         "same_manifest": same_manifest(sha_before, sha_after, frozen_sha),
         "paired": paired,
-        "mcnemar_p": mcnemar_exact_p(paired["fixed"], paired["broken"]),
-        "pass_hat_k_before": before["pass_hat_k"],
-        "pass_hat_k_after": after["pass_hat_k"],
+        "mcnemar_p": round(mcnemar_exact_p(paired["fixed"], paired["broken"]), 6),
         "delta_pass_hat_k": round(after["pass_hat_k"] - before["pass_hat_k"], 4),
-        "pass_at_1_before": before["pass_at_1"],
-        "pass_at_1_after": after["pass_at_1"],
-        "delta_pass_at_1": round(after["pass_at_1"] - before["pass_at_1"], 4),
-        "ci95_before": before["pass_hat_k_ci95"],
-        "ci95_after": after["pass_hat_k_ci95"],
-        "cost_per_solved_before": before["cost_per_solved_vnd"],
-        "cost_per_solved_after": after["cost_per_solved_vnd"],
-        "fixed_cases": [c for c in common if not cb[c] and ca[c]],
-        "regressed_cases": [c for c in common if cb[c] and not ca[c]],
+        "delta_cost_per_solved_vnd": round(after["cost_per_solved_vnd"] - before["cost_per_solved_vnd"], 4),
+        "regressed_cases": sorted(c for c in cb.keys() & ca.keys() if cb[c] and not ca[c]),
     }
