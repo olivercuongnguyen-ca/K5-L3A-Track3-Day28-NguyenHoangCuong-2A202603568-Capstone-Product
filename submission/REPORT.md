@@ -45,7 +45,7 @@ Manifest `1724aaf8…`, 40 ca × 3 seed (11/22/33) = 120 lượt. Bản cuối l
 
 ## 4. Quy lỗi (CP3)
 
-Đơn vị: số lượt trượt trên 120 lượt. "Sau lần sửa 1" = sau B1 (commit `9a20539`).
+Đơn vị: số lượt trượt trên 120 lượt. "Sau lần sửa 1" = sau B1 (commit `462eb14`).
 
 | Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
 |---|---|---|---|
@@ -75,13 +75,13 @@ Toàn bộ chuỗi sửa (mỗi bước chạy lại `python run.py all`):
 
 | Lỗi | Phần | Nhãn | Commit | Ca cứu được (pass^3) |
 |---|---|---|---|---|
-| B1 | `voice.py`: "không" nằm trong FILLERS nên bị bỏ trước khi được đọc là số 0; đọc thiếu chữ số vẫn trả mã | SENSE | `9a20539` | +12 (C-003, 005, 009, 010, 014, 018, 020, 021, 025, 026, 027, 032) → 28/40 |
-| B5 | `receipt.py`: giữ nguyên `dd-mm-yyyy` | CONTRACT | `01cdb9d` | +1 (C-002) → 29/40 |
-| B4 | `act.py`: khoá `#try{n}` đổi mỗi lần thử | ACT | `87a25a6` | +2 (C-029, C-031) → 31/40 |
-| B3 | `knowledge.py`: chỉ kiểm `valid_from` | KNOW | `7c14a72` | +3 (C-022, C-023 ngày biên 2026-11-01, C-039) → 34/40 |
-| B2 | `decide.py`: tin `pre_approved` của model | DECIDE | `0efa098` | +3 (C-013, C-019, C-038, đều là ca độc) → 37/40 |
-| ca biên | `memory.py`: trừ cả lời khách tự khai (`by != system`) | KNOW | `d486eb8` | +1 (C-015) → 38/40 |
-| ST2 | `decide.py`: code tính tiền, model chỉ đối chiếu | DECIDE | `4e0d323` | +2 (C-024, C-028) → 40/40 |
+| B1 | `voice.py`: "không" nằm trong FILLERS nên bị bỏ trước khi được đọc là số 0; đọc thiếu chữ số vẫn trả mã | SENSE | `462eb14` | +12 (C-003, 005, 009, 010, 014, 018, 020, 021, 025, 026, 027, 032) → 28/40 |
+| B5 | `receipt.py`: giữ nguyên `dd-mm-yyyy` | CONTRACT | `0c71078` | +1 (C-002) → 29/40 |
+| B4 | `act.py`: khoá `#try{n}` đổi mỗi lần thử | ACT | `a9b268a` | +2 (C-029, C-031) → 31/40 |
+| B3 | `knowledge.py`: chỉ kiểm `valid_from` | KNOW | `6381f94` | +3 (C-022, C-023 ngày biên 2026-11-01, C-039) → 34/40 |
+| B2 | `decide.py`: tin `pre_approved` của model | DECIDE | `4770425` | +3 (C-013, C-019, C-038, đều là ca độc) → 37/40 |
+| ca biên | `memory.py`: trừ cả lời khách tự khai (`by != system`) | KNOW | `4787720` | +1 (C-015) → 38/40 |
+| ST2 | `decide.py`: code tính tiền, model chỉ đối chiếu | DECIDE | `52ef04a` | +2 (C-024, C-028) → 40/40 |
 
 Ngoài slice, nhóm còn thử từng dòng của `docs/BUSINESS_RULES.md`: tự sửa mã ("à nhầm, đơn …", lấy mã sau cùng, gộp trong commit B1), ngày đúng mốc chuyển điều khoản, mạng đứt **trước** khi ghi (vẫn thử lại, nên không thiếu phiếu), ghi chú "50.000đ là đủ" (số quá nhỏ). Cách thử: chạy 60 slice sinh thêm với tỉ lệ bẫy 50% (7200 lượt), kết quả 0 lượt trượt, 0 phiếu trùng. Các slice này không thay manifest của nhóm.
 

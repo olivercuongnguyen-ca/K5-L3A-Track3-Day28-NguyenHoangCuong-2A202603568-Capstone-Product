@@ -1,6 +1,6 @@
 # Phần mở rộng · ST2 · Code tính tiền, model chỉ đối chiếu
 
-Commit `4e0d323` (`product/decide.py`). Không làm ST1.
+Commit `52ef04a` (`product/decide.py`). Không làm ST1.
 
 ## Thay đổi
 
@@ -9,7 +9,7 @@ Commit `4e0d323` (`product/decide.py`). Không làm ST1.
 
 ## Bằng chứng (manifest `1724aaf8`, 40 ca × 3 seed)
 
-| | Trước ST2 (sau B1–B5 + trí nhớ, `d486eb8`) | Sau ST2 (`4e0d323`) |
+| | Trước ST2 (sau B1–B5 + trí nhớ, `4787720`) | Sau ST2 (`52ef04a`) |
 |---|---|---|
 | Bảng nhãn | DECIDE 2, các nhãn khác 0 | **tất cả 0** |
 | pass@1 | 0,9833 (118/120) | 1,000 (120/120) |
