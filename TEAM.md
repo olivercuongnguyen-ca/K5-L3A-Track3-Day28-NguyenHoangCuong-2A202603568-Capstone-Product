@@ -1,11 +1,15 @@
 # Thành viên và phân công · Day 28 Track 3
 
-- Tên nhóm:
-- Mã nhóm (ghi giống hệt trong `TEAM.txt`):
+- Tên nhóm: NguyenHoangCuong (làm một mình, kiêm cả 5 vai)
+- Mã nhóm (ghi giống hệt trong `TEAM.txt`): NGUYENHOANGCUONG
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Nguyễn Hoàng Cương | 2202603568 | P1, P3 | `starter/contracts.py`, `starter/attribution.py` |
+| Nguyễn Hoàng Cương | 2202603568 | P2, P4 | `starter/full_chain.py`, `starter/compare.py`, `product/*.py` |
+| Nguyễn Hoàng Cương | 2202603568 | P5 | `starter/readiness.py`, `submission/*` |
+
+> Làm bài một mình: một người giữ cả 5 vai, nên bảng có 3 dòng cùng một người (cùng một tệp `submission/INDIVIDUAL/2202603568.md`). MSHV gốc `2A202603568`, ghi chỉ chữ số theo yêu cầu của `submit-check`.
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
