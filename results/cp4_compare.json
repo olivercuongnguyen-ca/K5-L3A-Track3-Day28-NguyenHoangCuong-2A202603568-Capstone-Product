@@ -1,0 +1,28 @@
+{
+  "same_manifest": true,
+  "paired": {
+    "both_pass": 16,
+    "both_fail": 24,
+    "fixed": 0,
+    "broken": 0
+  },
+  "mcnemar_p": 1.0,
+  "pass_hat_k_before": 0.4,
+  "pass_hat_k_after": 0.4,
+  "delta_pass_hat_k": 0.0,
+  "pass_at_1_before": 0.4167,
+  "pass_at_1_after": 0.4167,
+  "delta_pass_at_1": 0.0,
+  "ci95_before": [
+    0.2635,
+    0.554
+  ],
+  "ci95_after": [
+    0.2635,
+    0.554
+  ],
+  "cost_per_solved_before": 11.3098,
+  "cost_per_solved_after": 11.3098,
+  "fixed_cases": [],
+  "regressed_cases": []
+}
